@@ -1,59 +1,69 @@
 # BlogSpace
 
-A simple blog application where users can create accounts and publish, read, update, and delete blogs.
+A simple blog application built using Node.js, Express and MongoDB. Users can create accounts and manage their blogs.
 
 ## Tech Stack
 
-- **Frontend:** HTML, CSS, JavaScript, EJS
 - **Backend:** Node.js, Express.js
+- **Frontend:** HTML, CSS, JavaScript, EJS
 - **Database:** MongoDB, Mongoose
 - **Authentication:** JWT, Cookies
-- **Password Security:** bcrypt
+- **Password Hashing:** bcrypt
+- **Validation:** validator
 
-## Features
+## Implemented Features
 
 - User registration and login
-- Secure password hashing
+- Password hashing using bcrypt
 - JWT-based authentication
-- Cookie-based authentication
-- Create new blogs
-- Read published blogs
+- Cookie-based session authentication
+- Signup and login validation
+- Protected routes
+- User identification using JWT
+
+## Upcoming Features
+
+- Create blogs
+- Display all blogs
+- Read individual blogs
 - Update existing blogs
 - Delete blogs
-- Optional image upload for blogs
+- Optional blog images
 
 ## Installation
 
-1. Clone the repository:
+```bash
+git clone https://github.com/sakshamagrawalcode-cpu/BlogSpace.git
+cd BlogSpace
+npm install
+```
 
-   ```bash
-   git clone YOUR_REPOSITORY_URL
-   ```
+Create a `.env` file and configure:
 
-2. Navigate to the project directory:
+```env
+PORT=3000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_secret_key
+```
 
-   ```bash
-   cd BlogSpace
-   ```
+## Run the Application
 
-3. Install dependencies:
+Development mode:
 
-   ```bash
-   npm install
-   ```
+```bash
+npm run dev
+```
 
-4. Configure your environment variables in `.env`.
+Normal mode:
 
-5. Start the development server:
-
-   ```bash
-   npm run dev
-   ```
+```bash
+npm start
+```
 
 ## Project Status
 
-🚧 Currently under development.
+🚧 Under development.
 
 ## License
 
-This project is open-source and available for learning and personal use.
+MIT License
