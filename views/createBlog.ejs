@@ -2,11 +2,16 @@
 
        
 
-
+<%  if(!locals.id){%> 
 <form action="/createBlog" method="POST" class="max-w-sm mx-auto">
+    <% } else{%>
+        <form action="/updateBlog" method="POST" class="max-w-sm mx-auto">
+         <input type="hidden" name="blogId" value="<%= id %>">
+
+<% } %>
    <div>
             <label for="input-size-1" class="block mb-2.5 text-sm font-medium text-heading">tital</label>
-            <input name="title" type="text" id="input-size-1" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium block w-full px-2.5 py-2 shadow-xs placeholder:text-body" placeholder="" required />
+            <input  value="<%= title %>" name="title" type="text" id="input-size-1" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium block w-full px-2.5 py-2 shadow-xs placeholder:text-body" placeholder="" required />
         </div>
        
         <div class="mt-4">
@@ -16,15 +21,16 @@
 
     <textarea
         name="content"
+        
         id="content"
         rows="12"
         class="bg-neutral-secondary-medium border border-default-medium text-heading text-base rounded-lg focus:ring-4 focus:ring-brand-medium block w-full p-4 shadow-xs placeholder:text-body"
         placeholder="Write your blog content here..."
         required
-    ></textarea>
+    ><%= content %></textarea>
 </div>
   
-
+      
 <button type="submit"
     class="text-white mt-4 bg-blue-500 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 shadow-sm font-medium rounded-lg text-sm px-4 py-2.5">
     Submit

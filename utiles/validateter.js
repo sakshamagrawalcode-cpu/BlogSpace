@@ -81,24 +81,21 @@ const validsingup = async (req, res, next) => {
 };
 const valadatetocken = async (req, res, next) => {
   try {
-    console.log("validate tocken called")
     const { token } = req.cookies;
        
     if (!token) {
       throw new Error('Authentication token not found');
     }
-    console.log('tocken : ' + token);
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
     const id = decoded.userId;
-        console.log("decoded user id"+ id);
     const user = await User.findById(id);
 
     if (!user) {
       throw new Error('User not found');
     }
-    console.log('user finded ' + user);
     req.user = user;
+
     next();
   } catch (err) {
 

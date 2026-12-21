@@ -9,7 +9,7 @@ router.get('/login', (req, res) => {
   try {
     res.render('login.ejs', { isLoggedIn: false });
   } catch (err) {
-    res.send(err);
+    res.send(err.message);
   }
 });
 
@@ -23,7 +23,7 @@ router.post('/login', validatelogin, (req, res) => {
     });
     res.redirect('/home');
   } catch (err) {
-    res.send(err);
+    res.send(err.message);
   }
 });
 
@@ -31,7 +31,7 @@ router.get('/singup', (req, res) => {
   try {
     res.render('signup.ejs', { isLoggedIn: false, name: 'namef', username: '@username' });
   } catch (err) {
-    res.send(err);
+    res.send(err.message);
   }
 });
 
@@ -46,7 +46,7 @@ router.post('/singup', validsingup, async (req, res) => {
     console.log('tocken secussefully created' + token);
     res.redirect('/home');
   } catch (err) {
-    res.send(err);
+    res.send(err.message);
   }
 });
 
@@ -55,7 +55,7 @@ router.post('/logout', (req, res) => {
     res.clearCookie('token');
     res.redirect('/login');
   } catch (err) {
-    res.send(err);
+    res.send(err.message);
   }
 });
 export default router;

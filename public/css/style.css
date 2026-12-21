@@ -8,3 +8,27 @@
 .homepage_bloges_container_items{
   background-color:#FFEFD2;
 }
+.hiddden_blog_id{
+      display: none;
+
+}
+
+.delete_button {
+    color :#e89a0a;
+    right: 0;
+
+}
+.delete_button:hover {
+    color: #B56A00
+}
+.bloges_container{
+  padding:0;
+  margin: 0;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+
+}
+#popup{
+  display: none;
+}
