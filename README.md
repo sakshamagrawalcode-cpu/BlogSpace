@@ -1,11 +1,12 @@
 # BlogSpace
 
-A simple blog application built using Node.js, Express and MongoDB. Users can create accounts and manage their blogs.
+A simple blog application built using Node.js, Express.js, MongoDB and EJS. Users can create accounts, authenticate themselves and publish blogs.
 
 ## Tech Stack
 
 - **Backend:** Node.js, Express.js
 - **Frontend:** HTML, CSS, JavaScript, EJS
+- **Styling:** Tailwind CSS, Flowbite
 - **Database:** MongoDB, Mongoose
 - **Authentication:** JWT, Cookies
 - **Password Hashing:** bcrypt
@@ -16,21 +17,25 @@ A simple blog application built using Node.js, Express and MongoDB. Users can cr
 - User registration and login
 - Password hashing using bcrypt
 - JWT-based authentication
-- Cookie-based session authentication
+- Cookie-based authentication
 - Signup and login validation
-- Protected routes
+- Protected routes using authentication middleware
 - User identification using JWT
+- Create and publish blogs
+- Display all published blogs
+- Blog author identification using Mongoose references
 
 ## Upcoming Features
 
-- Create blogs
-- Display all blogs
 - Read individual blogs
+- View personal blogs
 - Update existing blogs
 - Delete blogs
 - Optional blog images
 
 ## Installation
+
+Clone the repository:
 
 ```bash
 git clone https://github.com/sakshamagrawalcode-cpu/BlogSpace.git
@@ -38,32 +43,49 @@ cd BlogSpace
 npm install
 ```
 
-Create a `.env` file and configure:
+Create a `.env` file in the root directory:
 
 ```env
-PORT=3000
+PORT=8000
 MONGO_URI=your_mongodb_connection_string
 JWT_SECRET=your_secret_key
 ```
 
 ## Run the Application
 
-Development mode:
+Start the development server:
 
 ```bash
 npm run dev
 ```
 
-Normal mode:
+Or start normally:
 
 ```bash
 npm start
 ```
 
+## Project Structure
+
+```text
+BlogSpace/
+├── config/
+├── controllers/
+├── models/
+├── routes/
+├── utiles/
+├── views/
+├── public/
+├── uploads/
+├── index.js
+├── package.json
+└── .env
+```
+
 ## Project Status
 
-🚧 Under development.
+🚧 Under development. More features are being added.
 
 ## License
 
-MIT License
+This project is licensed under the MIT License.
