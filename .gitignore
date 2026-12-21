@@ -37,3 +37,4 @@ desktop.ini
 uploads/*
 !uploads/.gitkeep
 injectdata.js
+public/css/output.css
