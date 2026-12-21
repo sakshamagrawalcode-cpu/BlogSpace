@@ -1,6 +1,6 @@
 # BlogSpace
 
-A simple blog application built using Node.js, Express.js, MongoDB and EJS. Users can create accounts, authenticate themselves and publish blogs.
+A simple blog application built using Node.js, Express.js, MongoDB and EJS. Users can create accounts, authenticate themselves and publish and manage their blogs.
 
 ## Tech Stack
 
@@ -23,15 +23,11 @@ A simple blog application built using Node.js, Express.js, MongoDB and EJS. User
 - User identification using JWT
 - Create and publish blogs
 - Display all published blogs
-- Blog author identification using Mongoose references
-
-## Upcoming Features
-
-- Read individual blogs
 - View personal blogs
-- Update existing blogs
+- Edit existing blogs
 - Delete blogs
-- Optional blog images
+- Blog author identification using Mongoose references
+- Authorization checks to ensure users can edit or delete only their own blogs
 
 ## Installation
 
@@ -84,7 +80,7 @@ BlogSpace/
 
 ## Project Status
 
-🚧 Under development. More features are being added.
+The core blog functionality (CRUD) and user authentication are implemented.
 
 ## License
 
