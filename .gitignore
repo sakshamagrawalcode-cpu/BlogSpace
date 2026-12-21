@@ -36,3 +36,4 @@ desktop.ini
 # Uploaded files
 uploads/*
 !uploads/.gitkeep
+injectdata.js

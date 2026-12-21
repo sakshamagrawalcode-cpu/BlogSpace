@@ -10,7 +10,8 @@ dotenv.config();
 
 const validatelogin = async (req, res, next) => {
   try {
-    const user = await User.findOne({ username: req.body.email });
+    console.log(req.body);
+    const user = await User.findOne({ username: req.body.email});
     if (!user) {
       console.log('username email');
       const user = await User.findOne({ email: req.body.email });
@@ -24,6 +25,7 @@ const validatelogin = async (req, res, next) => {
       throw new Error('invalid cradensials');
       console.log('invalid password');
     }
+    req.user=user
     next();
   } catch (err) {
     res.send(err.message);

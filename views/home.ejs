@@ -1,15 +1,19 @@
 <%- include("./partials/header.ejs") %>
 
-
+<div id="homepage_bloges_container">
 <% for( const blog of blogs) { %>
 
-<a href="#" class="bg-neutral-primary-soft block max-w-sm p-6 border border-default rounded-base shadow-xs hover:bg-neutral-secondary-medium">
-    <spam><%= blog.author.username %></spam>
-    <h5 class="mb-3 text-2xl font-semibold tracking-tight text-heading leading-8"><%= blog.tital %></h5>
-    <p class="text-body"><%= blog.content %></p>
-</a>
 
+<div class="bg-neutral-primary-soft block max-w-sm p-6 border border-default rounded-base shadow-xs homepage_bloges_container_items ">
+    <spam style="color: #F5A89A;">by <%= blog.author.username %></spam>
+    <a href="#">
+        <h5 class="mb-2 text-2xl font-semibold tracking-tight text-heading" style="color: #6AB0AF;"><%= blog.title %></h5>
+    </a>
+    <p class="mb-3 text-body "><%= blog.content %></p>
+    
+</div>
 <% } %>
+</div>
 <%- include("./partials/footer.ejs") %>
 
 
