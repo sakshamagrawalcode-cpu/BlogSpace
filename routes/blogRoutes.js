@@ -30,7 +30,34 @@ router.get('/createBlog', valadatetocken, (req, res) => {
     res.send(err);
   }
 });
+router.post('/createBlog', valadatetocken, async (req, res) => {
+  try {
+        const blog = await Blog.create({
+            title: req.body.title,
+            content: req.body.content,
+            author: req.user._id
+        });
+       
+       res.redirect('/myBlogs');
 
+  } catch (err) {
+    res.send(err);
+  }
+});
+  router.get('/myBlogs', valadatetocken, async (req, res) => {
+    try {
+      const blogs = await Blog.find({ author: req.user._id }).populate('author');
+
+      res.render('home.ejs', {
+        isLoggedIn: true,
+        name: req.user.name,
+        username: req.user.username,
+        blogs,
+      });
+    } catch (err) {
+      res.send(err);
+    }
+  });
 export default router;
 
 

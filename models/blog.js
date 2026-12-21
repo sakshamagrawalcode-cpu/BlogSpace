@@ -6,13 +6,15 @@ const blogSchema = new mongoose.Schema(
       type: String,
       required: true,
       trim: true,
-      default:" "
+      minlength: 2,
+      maxlength: 200,
     },
 
     content: {
       type: String,
       required: true,
-      default:" "
+      minlength: 10,
+      maxlength: 100000,
     },
 
     author: {
@@ -20,8 +22,6 @@ const blogSchema = new mongoose.Schema(
       ref: 'User',
       required: true,
     },
-
-    
   },
   {
     timestamps: true,
